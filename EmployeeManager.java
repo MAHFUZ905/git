@@ -4,6 +4,31 @@ import java.io.*;
 import java.util.*;
 
 public class EmployeeManager {
+
+    // Task #4: Method to read employees from file
+public static String[] readEmployees() {
+    try {
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                        new FileInputStream("employees.txt")));
+        String line = reader.readLine();
+        reader.close();
+        return line.split(",");
+    } catch (Exception e) {
+        return new String[0];  // return empty array if error
+    }
+}
+
+// Task #4: Method to write employees back to file
+public static void writeEmployees(String[] employees) {
+    try {
+        BufferedWriter writer = new BufferedWriter(
+                new FileWriter("employees.txt"));
+        writer.write(String.join(",", employees));
+        writer.close();
+    } catch (Exception e) {}
+}
+
     public static void main(String[] args) {
 
         if (args.length == 0){
